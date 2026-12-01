@@ -1893,6 +1893,18 @@
                     "default": "1 99",
                     "fa_icon": "fas fa-hashtag"
                 },
+                "cellpose_norm_blocksize": {
+                    "type": ["integer", "string"],
+                    "default": "",
+                    "description": "Cellpose tile normalization block size (passed as --tile-norm-blocksize). Leave empty to disable tile normalization.",
+                    "fa_icon": "fas fa-hashtag"
+                },
+                "cellpose_norm_smooth3D": {
+                    "type": ["number", "string"],
+                    "default": "",
+                    "description": "Cellpose tile normalization 3D smoothing (passed as --tile-norm-smooth3D). Leave empty to use the cellpose default.",
+                    "fa_icon": "fas fa-hashtag"
+                },
                 "cellpose_niter": {
                     "type": "integer",
                     "default": 0,

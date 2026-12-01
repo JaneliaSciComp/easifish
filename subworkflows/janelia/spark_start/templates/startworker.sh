@@ -79,8 +79,13 @@ function on_term() {
 }
 
 function on_exit() {
+    # preserve the exit code of an unexpected failure
+    local rc=\$?
     cleanup
-    exit \${worker_exit_code}
+    if (( worker_exit_code != 0 )); then
+        exit \${worker_exit_code}
+    fi
+    exit \${rc}
 }
 
 trap on_term INT TERM
@@ -89,13 +94,14 @@ trap on_exit EXIT
 while true; do
     if ! kill -0 \$spid >/dev/null 2>&1; then
         echo "Process \$spid died"
-        cat \${spark_worker_log_file} >&2
+        cat "\${spark_worker_log_file}" >&2 || true
         worker_exit_code=1
         break
     fi
     if [[ -e "\${terminate_file_name}" ]]; then
         echo "Termination file \${terminate_file_name} - found"
-        cat \${spark_worker_log_file}
+        # the log file may not exist yet if the termination file is found right after the worker started
+        cat "\${spark_worker_log_file}" 2>/dev/null || true
         break
     fi
     if (( _signal_received )); then
