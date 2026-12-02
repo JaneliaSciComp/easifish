@@ -1888,7 +1888,7 @@
                 },
                 "cellpose_norm_percentile": {
                     "type": "string",
-                    "pattern": "^((\\d)+ (\\d)+)?$",
+                    "pattern": "^(\\d+(\\.\\d+)? \\d+(\\.\\d+)?)?$",
                     "description": "Cellpose normalization args the define the low and high percentile",
                     "default": "1 99",
                     "fa_icon": "fas fa-hashtag"
