@@ -1,7 +1,7 @@
 process DOWNLOAD {
     tag "${samplesheet_row.filename}"
     label 'process_long'
-    container 'ghcr.io/janeliascicomp/bigstitcher:0.2.1-spark4.1.2-scala2.13-java21-ubuntu24.04-zarrv3-031a7b8'
+    container 'ghcr.io/janeliascicomp/bigstitcher:0.2.1-spark4.1.2-scala2.13-java21-ubuntu24.04-zarrv3-5b904ac'
     errorStrategy 'terminate'
 
     input:
