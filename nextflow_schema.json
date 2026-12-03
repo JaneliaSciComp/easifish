@@ -1917,6 +1917,12 @@
                     "description": "Cellpose stitch threshold value - compute masks in 2D then stitch them with IOU > 0.9 across planes.",
                     "fa_icon": "fas fa-hashtag"
                 },
+                "cellpose_flow_threshold": {
+                    "type": "number",
+                    "default": 0.0,
+                    "description": "Cellpose flow error threshold - masks with a flow error above this value are discarded. Set to 0 to turn off the flow check (the option is not passed to cellpose).",
+                    "fa_icon": "fas fa-hashtag"
+                },
                 "cellprob_threshold": {
                     "type": "number",
                     "description": "Probabilty threshold to control cellpose mask size.",
