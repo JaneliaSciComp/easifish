@@ -282,8 +282,29 @@ def get_step_class(Map config, String step_name) {
     return cls
 }
 
-def get_advanced_args(Map config, String step_name) {
-    get_step_config(config, step_name).get('advancedArgs') ?: []
+/**
+ * Returns the advanced args from the config for the step.
+ * the args named in skip_params are left out.
+ */
+def get_advanced_args(Map config, String step_name, List skip_params = []) {
+    def advanced_args = get_step_config(config, step_name).get('advancedArgs') ?: []
+    if (skip_params) {
+        return advanced_args.findAll { arg -> !skip_params.any { name -> arg_matches(arg as String, name as String) } }
+    }
+    return advanced_args
+}
+
+// matches '--name=value' and '--name value'
+def arg_matches(String argflag, String name) {
+    def a = argflag.trim()
+    return a == name || a.startsWith("${name}=") || a.startsWith("${name} ")
+}
+
+def get_arg_value(List args, String name) {
+    def a = args.find { arg -> arg_matches(arg as String, name) }
+    if (!a) return null
+    def parts = (a as String).trim().split(/[=\s]+/, 2)
+    return parts.size() > 1 ? parts[1].trim() : null
 }
 
 /**
@@ -297,6 +318,8 @@ def prepare_bigstitcher_args(String step_name, Map config, meta) {
     def intensity_location = "stitching/${meta.id}/intensity/"
     def intensity_coefficients = "${intensity_location}coefficients.zarr"
     def params
+    def skip_args = []         // config args that are replaced by values set from the meta
+    def stitching_channel = meta.stitching_channel?.toString()?.trim()
     if (step_name == 'createDataset') {
         params = [
             '--input-pattern', "${meta.pattern}",
@@ -361,11 +384,24 @@ def prepare_bigstitcher_args(String step_name, Map config, meta) {
             '-o', "${meta.stitching_result_dir}/${meta.stitching_container}",
             '--group', meta.id,
         ] + intensityCoefficientsArgs
+    } else if (step_name == 'solveIPs') {
+        params = ['-x', stitching_xml]
+        if (stitching_channel) {
+            params << "--channelId=${stitching_channel}".toString()
+            skip_args = ['--channelId']
+        }
+    } else if (step_name == 'duplicateTransformation') {
+        params = ['-x', stitching_xml]
+        def duplicate_mode = get_arg_value(get_advanced_args(config, step_name), '--duplicateMode') ?: ''
+        if (duplicate_mode == 'CHANNELS' && stitching_channel) {
+            skip_args = ['--sourceId']
+            params << "--sourceId=${stitching_channel}".toString()
+        }
     } else {
         params = ['-x', stitching_xml]
     }
 
-    params += get_advanced_args(config, step_name)
+    params += get_advanced_args(config, step_name, skip_args)
     log.debug "BigStitcher step '${step_name}': class=${cls}, params=${params}"
     [cls, params]
 }

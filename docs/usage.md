@@ -115,6 +115,7 @@ and the `--indir` parameter will be set to `<somepath>/stitching_input`
 | `pattern`  | Filename pattern for the acquisition round. It only needs to be specified for one row associated with the acquisition. |
 | `checksum` | Checksum to verify if `uri` is specified                                                                               |
 | `uri`      | URI where the file can be downloaded if it is not already in the `indir`                                               |
+| `stitching_channel` | Optional. Channel used by BigStitcher: sets `--channelId` for `solveIPs` and, when `--duplicateMode=CHANNELS`, `--sourceId` for `duplicateTransformation`. Overrides the BigStitcher config; if empty the config values are used. |
 
 An [example samplesheet](../assets/samplesheet.csv) has been provided with the pipeline.
 

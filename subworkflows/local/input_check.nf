@@ -112,6 +112,10 @@ def create_acq_channel(LinkedHashMap samplesheet_row, input_dir, image_dir) {
         // if the spots_channels column is present but empty, no spots are extracted for this acquisition
         meta.spots_channels = (samplesheet_row.spots_channels ?: '').replace('|', ',')
     }
+    if (samplesheet_row.stitching_channel?.toString()?.trim()) {
+        // optional - overrides the channel set in the bigstitcher config
+        meta.stitching_channel = samplesheet_row.stitching_channel.toString().trim()
+    }
     if (samplesheet_row.dapi_channel) {
         meta.dapi_channel = samplesheet_row.dapi_channel
     }
