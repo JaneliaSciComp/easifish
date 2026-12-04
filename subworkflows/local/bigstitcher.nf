@@ -7,6 +7,7 @@ include { SPARK_RUNAPP as RESAVE               } from '../janelia/spark_start'
 include { SPARK_RUNAPP as ESTIMATE_FLATFIELD   } from '../janelia/spark_start'
 include { SPARK_RUNAPP as APPLY_CORRECTIONS    } from '../janelia/spark_start'
 include { SPARK_RUNAPP as SOLVE_PAIRS          } from '../janelia/spark_start'
+include { SPARK_RUNAPP as SPLIT_DATASETS       } from '../janelia/spark_start'
 include { SPARK_RUNAPP as DETECT_IPS           } from '../janelia/spark_start'
 include { SPARK_RUNAPP as MATCH_IPS            } from '../janelia/spark_start'
 include { SPARK_RUNAPP as SOLVE_IPS            } from '../janelia/spark_start'
@@ -141,6 +142,15 @@ workflow BIGSTITCHER {
             stitching_data = APPLY_CORRECTIONS(inp.module_args, inp.data_files).join(inp.carry, by: 0)
         } else {
             log.debug "Skip 'applyCorrections' - not configured"
+        }
+
+        current_step = matched_step('splitDatasets', stitching_steps)
+        if (current_step) {
+            log.debug "Run 'splitDatasets'"
+            def inp = bigstitcher_step_input(current_step, stitching_data, bigstitcher_config)
+            stitching_data = SPLIT_DATASETS(inp.module_args, inp.data_files).join(inp.carry, by: 0)
+        } else {
+            log.debug "Skip 'splitDatasets' - not configured"
         }
         current_step = matched_step('detectInterestPoints', stitching_steps)
         if (current_step) {
@@ -347,6 +357,11 @@ def prepare_bigstitcher_args(String step_name, Map config, meta) {
             '-x', stitching_xml,
             '-xo', stitching_xml,
             '-o', "${meta.image_dir}/dataset-ff.zarr",
+        ]
+    } else if (step_name == 'splitDatasets') {
+        params = [
+            '-x', stitching_xml,
+            '-xo', stitching_xml,
         ]
     } else if (step_name == 'createContainer') {
         params = [

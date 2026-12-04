@@ -207,12 +207,12 @@
             "properties": {
                 "bigstitcher_config": {
                     "type": "string",
-                    "description": "Path to a YAML config file with per-step advancedArgs for BigStitcher. Supported step keys: createDataset, resave, stitch, detectInterestPoints, matchInterestPoints, solver, createContainer, fuse.",
+                    "description": "Path to a YAML config file with per-step advancedArgs for BigStitcher. Supported step keys: createDataset, resave, stitch, splitDatasets, detectInterestPoints, matchInterestPoints, solver, createContainer, fuse.",
                     "fa_icon": "fas fa-file-code"
                 },
                 "bigstitcher_steps": {
                     "type": "string",
-                    "description": "Comma delimited list of BigStitcher steps to run. The steps configuration is specified in bigstitcher_config. Valid steps are: createDataset,resave,detectInterestPoints,matchInterestPoints,stitchSolve[solveIPs,solvePairs],stitchPairs,duplicateTransformation,intensityMatch,intensitySolve,createContainer,fuse"
+                    "description": "Comma delimited list of BigStitcher steps to run. The steps configuration is specified in bigstitcher_config. Valid steps are: createDataset,resave,splitDatasets,detectInterestPoints,matchInterestPoints,stitchSolve[solveIPs,solvePairs],stitchPairs,duplicateTransformation,intensityMatch,intensitySolve,createContainer,fuse"
                 }
             },
             "fa_icon": "fas fa-th"

@@ -40,6 +40,10 @@ applyCorrections:
     - '--compression=Zstandard'
     - '--compressionLevel=5'
 
+splitDatasets:
+  classname: net.preibisch.bigstitcher.spark.SplitDatasets
+  advancedArgs: []
+
 detectInterestPoints:
   classname: net.preibisch.bigstitcher.spark.SparkInterestPointDetection
   advancedArgs:
