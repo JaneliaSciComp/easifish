@@ -56,6 +56,10 @@ detectInterestPoints:
     - '--downsampleZ=1'
     - '--type=MAX'
 
+filterInterestPoints:
+  classname: net.preibisch.bigstitcher.spark.FilterInterestPoints
+  advancedArgs: []
+
 matchInterestPoints:
   classname: net.preibisch.bigstitcher.spark.SparkGeometricDescriptorMatching
   advancedArgs:

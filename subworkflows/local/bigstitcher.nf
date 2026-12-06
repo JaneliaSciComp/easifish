@@ -9,6 +9,7 @@ include { SPARK_RUNAPP as APPLY_CORRECTIONS    } from '../janelia/spark_start'
 include { SPARK_RUNAPP as SOLVE_PAIRS          } from '../janelia/spark_start'
 include { SPARK_RUNAPP as SPLIT_DATASETS       } from '../janelia/spark_start'
 include { SPARK_RUNAPP as DETECT_IPS           } from '../janelia/spark_start'
+include { SPARK_RUNAPP as FILTER_IPS           } from '../janelia/spark_start'
 include { SPARK_RUNAPP as MATCH_IPS            } from '../janelia/spark_start'
 include { SPARK_RUNAPP as SOLVE_IPS            } from '../janelia/spark_start'
 include { SPARK_RUNAPP as REFINE_IPS           } from '../janelia/spark_start'
@@ -159,6 +160,14 @@ workflow BIGSTITCHER {
             stitching_data = DETECT_IPS(inp.module_args, inp.data_files).join(inp.carry, by: 0)
         } else {
             log.debug "Skip 'detectInterestPoints' - not configured"
+        }
+        current_step = matched_step('filterInterestPoints', stitching_steps)
+        if (current_step) {
+            log.debug "Run 'filterInterestPoints'"
+            def inp = bigstitcher_step_input(current_step, stitching_data, bigstitcher_config)
+            stitching_data = FILTER_IPS(inp.module_args, inp.data_files).join(inp.carry, by: 0)
+        } else {
+            log.debug "Skip 'filterInterestPoints' - not configured"
         }
         current_step = matched_step('solvePairs', stitching_steps)
         if (current_step) {

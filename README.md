@@ -106,6 +106,7 @@ Use `--bigstitcher_steps` to select which steps to execute. Steps run sequential
 | `createDataset` | Define the dataset from input images and create the BigStitcher XML project file (`dataset.xml`) |
 | `resave` | Convert images into an efficient chunked format (N5/Zarr/HDF5) for processing |
 | `detectInterestPoints` | Detect features (e.g. beads) in tile overlap regions |
+| `filterInterestPoints` | Filter the detected interest points before matching |
 | `matchInterestPoints` | Match detected interest points between overlapping tile pairs using geometric descriptor matching |
 | `stitchPairs` | Calculate pairwise shifts between tiles using phase correlation (alternative to interest-point matching) |
 | `stitchSolve` | Globally optimize tile positions from matched interest points or pairwise stitching results. Aliases: `solveIPs`, `solvePairs` |
