@@ -45,7 +45,7 @@ workflow EASIFISH {
         ch_inputs.map { it -> it[0] }, // samplesheet_file
         ch_inputs.map { it -> it[1] }, // inputdir
         imagesdir,
-        params.run_stitching || params.download_all_first,
+        ParamUtils.as_bool(params.run_stitching) || ParamUtils.as_bool(params.download_all_first),
     )
 
     def ch_acquisitions_raw = checked_inputs.acquisitions
@@ -54,7 +54,7 @@ workflow EASIFISH {
 
     // If download_all_first is set, wait for all INPUT_CHECK processes to complete
     // before starting STITCHING by collecting all acquisitions then re-emitting them
-    def ch_acquisitions = params.download_all_first
+    def ch_acquisitions = ParamUtils.as_bool(params.download_all_first)
         ? ch_acquisitions_raw
             .collect(flat: false)
             .flatMap { aq ->
