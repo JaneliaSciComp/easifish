@@ -53,7 +53,7 @@ workflow SPARK_START {
             def gb_per_cpu = (spark_gb_per_cpu as int) ?: 1
             def worker_memory = (spark_worker_mem_gb as int) ?: (worker_cpus * gb_per_cpu)
             def executor_memory = (spark_executor_mem_gb as int) ?: (executor_cpus * gb_per_cpu - executor_memory_overhead)
-            def driver_memory = (spark_driver_mem_gb as int) ?: (spark_driver_cpus * gb_per_cpu)
+            def driver_memory = (spark_driver_mem_gb as int) ?: (spark_driver_cpus * gb_per_cpu - 1)
 
             def spark = [
                 work_dir: spark_work_dir,
