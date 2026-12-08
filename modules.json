@@ -86,7 +86,7 @@
                     },
                     "spark_start": {
                         "branch": "main",
-                        "git_sha": "24a89a149115a8be08e16581799f016751a3f029",
+                        "git_sha": "b6e811e7afb473d7d8925125c7b31e994dbf286d",
                         "installed_by": ["subworkflows"]
                     },
                     "spark_stop": {

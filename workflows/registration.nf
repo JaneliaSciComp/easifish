@@ -832,7 +832,7 @@ workflow RUN_LOCAL_DEFORMS {
             def (reg_meta,
                 fix, fix_subpath, _fix_timeindex, _fix_channel, _fix_spacing,
                 mov, mov_subpath, _mov_timeindex, _mov_channel, _mov_spacing,
-                _affine_transform,
+                _global_transform, _global_transform_subpath,
                 _deform_transform, _deform_transform_subpath,
                 warped, warped_subpath) = it[0]
             def r = [
