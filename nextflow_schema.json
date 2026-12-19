@@ -1641,6 +1641,14 @@
                     "hidden": true,
                     "description": "If true, preserve anisotropy when generating multiscale pyramids",
                     "fa_icon": "fas fa-toggle-on"
+                },
+                "downsampling": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Downsampling factors for the multiscale pyramid levels of the warped images, e.g. '2,2,1^4,4,2^8,8,4^16,16,8'",
+                    "help_text": "Pyramid levels are separated by '^'; each level is a comma separated list of absolute (relative to level 0) downsampling factors in x,y,z order. If not set, the default downsampling of the multiscale tool is used (see also multiscale_anisotropy).",
+                    "pattern": "^$|^\\d+,\\d+,\\d+(\\^\\d+,\\d+,\\d+)*$",
+                    "fa_icon": "fas fa-layer-group"
                 }
             }
         },
