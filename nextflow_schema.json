@@ -764,6 +764,18 @@
                     "description": "Block overlap used for global alignment",
                     "fa_icon": "fas fa-hashtag"
                 },
+                "bigstream_global_runtime_opts": {
+                    "type": "string",
+                    "description": "Additional container runtime options for the global alignment, appended to runtime_opts, e.g. '--nv' to enable GPU access",
+                    "hidden": true,
+                    "fa_icon": "fas fa-cog"
+                },
+                "bigstream_global_cluster_opts": {
+                    "type": "string",
+                    "description": "Cluster options for the global alignment job. If not set, the default (e.g. institutional profile) clusterOptions are used",
+                    "hidden": true,
+                    "fa_icon": "fas fa-cog"
+                },
                 "local_align_cpus": {
                     "type": "integer",
                     "default": 1,
@@ -809,6 +821,18 @@
                     "description": "Memory (GB) for each bigstream Dask worker",
                     "hidden": true,
                     "fa_icon": "fas fa-memory"
+                },
+                "bigstream_dask_worker_runtime_opts": {
+                    "type": "string",
+                    "description": "Additional container runtime options for the bigstream Dask workers, appended to runtime_opts, e.g. '--nv' to enable GPU access",
+                    "hidden": true,
+                    "fa_icon": "fas fa-cog"
+                },
+                "bigstream_dask_worker_cluster_opts": {
+                    "type": "string",
+                    "description": "Cluster options for the bigstream Dask workers, e.g. '-q gpu_l4 -gpu num=1'. If not set, the default (e.g. institutional profile) clusterOptions are used",
+                    "hidden": true,
+                    "fa_icon": "fas fa-cog"
                 },
                 "bigstream_local_blocksize": {
                     "type": "string",
